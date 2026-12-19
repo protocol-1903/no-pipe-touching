@@ -17,7 +17,7 @@ npt.pipes = {}
 require "compatibility.compatibility"
 
 local function unify(t)
-  return type(t) == "table" and t or {t}
+  return type(t) == "table" and t or { t }
 end
 
 local function has_default_category(pipe_connection)
@@ -51,13 +51,13 @@ for p, pipe in pairs(data.raw.pipe) do
   end
   if pipe.npt_compat and pipe.npt_compat.tag then
     local tag = pipe.npt_compat.mod .. "-" .. pipe.npt_compat.tag
-    npt.pipes[#npt.pipes+1] = tag
+    npt.pipes[#npt.pipes + 1] = tag
     npt.infinity_categories[tag] = true
     if not pipe.npt_compat.ignore_category then
       npt.categories[tag] = true
     end
   elseif not pipe.npt_compat or not pipe.npt_compat.ignore then
-    npt.pipes[#npt.pipes+1] = p
+    npt.pipes[#npt.pipes + 1] = p
     npt.infinity_categories[p] = true
     if (not pipe.npt_compat or not pipe.npt_compat.ignore_category) and contains_default_category(pipe.fluid_box.pipe_connections) then
       npt.categories[p] = true
@@ -102,7 +102,7 @@ local prototypes = {
   "reactor",
   "loader",
   "valve",
-  "fluid-wagon"
+  "fluid-wagon",
 }
 
 for _, prototype_category in pairs(prototypes) do
@@ -130,11 +130,11 @@ for _, prototype_category in pairs(prototypes) do
 
     -- fluid wagons (special handling... yay)
     if prototype.type == "fluid-wagon" and has_default_category(prototype) then
-        local connection_category = table.deepcopy(prototype.connection_category) or {}
-        for category in pairs(npt.categories) do
-          connection_category[#connection_category + 1] = category
-        end
-        prototype.connection_category = connection_category
+      local connection_category = table.deepcopy(prototype.connection_category) or {}
+      for category in pairs(npt.categories) do
+        connection_category[#connection_category + 1] = category
+      end
+      prototype.connection_category = connection_category
     end
 
     -- change!
@@ -210,13 +210,13 @@ for p, pipe in pairs(data.raw.pipe) do
             "green-pipe",
             "teal-pipe",
             "blue-pipe",
-            "purple-pipe"
+            "purple-pipe",
           }
         end
       end
     end
     for u, underground in pairs(data.raw["pipe-to-ground"]) do
-      if u:sub(1,-11) == p and contains_default_category(underground.fluid_box.pipe_connections) then
+      if u:sub(1, -11) == p and contains_default_category(underground.fluid_box.pipe_connections) then
         for _, pipe_connection in pairs(underground.fluid_box.pipe_connections) do
           if pipe_connection.connection_type ~= "underground" and has_default_category(pipe_connection) then
             pipe_connection.connection_category = table.deepcopy(pipe.fluid_box.pipe_connections[1].connection_category)
@@ -255,7 +255,7 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
         -- generic pipe connection, should connect to everything
         pipe_connection.connection_category = unify(pipe_connection.connection_category)
         for _, pipe_category in pairs(npt.pipes) do
-          pipe_connection.connection_category[#pipe_connection.connection_category+1] = pipe_category
+          pipe_connection.connection_category[#pipe_connection.connection_category + 1] = pipe_category
         end
       else
         pipe_connection.connection_category = "afh-underground-" .. underground.npt_compat.tier
@@ -280,14 +280,14 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
         -- generic pipe connection, should connect to everything
         pipe_connection.connection_category = unify(pipe_connection.connection_category)
         for _, pipe_category in pairs(npt.pipes) do
-          pipe_connection.connection_category[#pipe_connection.connection_category+1] = pipe_category
+          pipe_connection.connection_category[#pipe_connection.connection_category + 1] = pipe_category
         end
       else -- type is underground
         pipe_connection.connection_category = "pipe-to-ground"
       end
     end
   end
-    underground.solved_by_npt = nil
+  underground.solved_by_npt = nil
   if not mods["the-one-mod-with-underground-bits"] then
     underground.npt_compat = nil
   end
@@ -305,7 +305,7 @@ for _, pipe in pairs(data.raw["infinity-pipe"]) do
   for _, pipe_connection in pairs(pipe.fluid_box.pipe_connections) do
     -- now add new categories
     for category in pairs(infinity_categories) do
-      pipe_connection.connection_category[#pipe_connection.connection_category+1] = category
+      pipe_connection.connection_category[#pipe_connection.connection_category + 1] = category
     end
   end
 end
